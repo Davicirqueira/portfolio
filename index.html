@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gilberto Nascimento</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-green: #00ff9d;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            
+            /* Durações de transição padronizadas */
+            --transition-fast: 0.2s;
+            --transition-normal: 0.3s;
+            --transition-slow: 0.5s;
+            
+            /* Timing functions */
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        @supports not (backdrop-filter: blur(10px)) {
+            nav {
+                background: rgba(10, 10, 10, 0.98);
+            }
+        }
+
+        nav .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-green);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-green);
+        }
+
+        .nav-links a.active::after {
+            transform: scaleX(1);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Seções */
+        section {
+            min-height: 100vh;
+            padding: 8rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Efeito de estrelas */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Home */
+        #home {
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            border: 4px solid rgba(0, 255, 157, 0.3);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(20, 73, 53, 0.4),
+                        0 0 20px rgba(7, 53, 35, 0.2);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            border-color: rgba(0, 255, 157, 0.6);
+            box-shadow: 0 25px 80px rgba(0, 255, 157, 0.5),
+                        0 0 60px rgba(0, 255, 157, 0.3);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 50%;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        #home h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        #home .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        #home .tagline {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:focus {
+            outline: 2px solid var(--text-primary);
+            outline-offset: 3px;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Sobre */
+        #sobre {
+            background: var(--bg-dark);
+        }
+
+        .sobre-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .sobre-image {
+            width: 100%;
+            max-width: 400px;
+            height: 500px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            font-weight: 600;
+        }
+
+        .sobre-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .sobre-text p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .formacao-btn {
+            margin-top: 2rem;
+        }
+
+        /* Habilidades */
+        #habilidades {
+            background: var(--bg-dark);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 255, 157, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 255, 157, 0.15);
+            will-change: transform;
+        }
+
+        .skill-card:focus-within {
+            outline: 2px solid var(--accent-green);
+            outline-offset: 2px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .skill-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-specialist {
+            background: rgba(0, 255, 157, 0.2);
+            color: var(--accent-green);
+        }
+
+        .badge-expert {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .badge-advanced {
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .skill-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .experience-years {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .skill-link {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-link:hover {
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .skill-link:focus {
+            outline: 2px solid var(--accent-green);
+            outline-offset: 3px;
+        }
+
+        /* Projetos */
+        #projetos {
+            background: var(--bg-dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+            will-change: transform;
+        }
+
+        .project-card:focus-within {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            padding: 0.4rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .project-link {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .project-link:focus {
+            outline: 2px solid var(--accent-green);
+            outline-offset: 3px;
+        }
+
+        /* Experiência */
+        #experiencia {
+            background: var(--bg-dark);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            border: 3px solid var(--bg-dark);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .timeline-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Depoimentos */
+        #depoimentos {
+            background: var(--bg-dark);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .testimonial-card:focus-within {
+            outline: 2px solid var(--accent-purple);
+            outline-offset: 2px;
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Contato */
+        #contato {
+            background: var(--bg-dark);
+        }
+
+        .contact-content {
+            text-align: center;
+        }
+
+        .contact-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-content p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            border-radius: 50px;
+            margin-bottom: 3rem;
+            color: var(--accent-green);
+        }
+
+        .availability-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover {
+            background: var(--accent-green);
+            color: var(--bg-dark);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 255, 157, 0.3);
+        }
+
+        .social-link:focus {
+            outline: 2px solid var(--accent-green);
+            outline-offset: 3px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(0, 255, 157, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--accent-green);
+            font-size: 1.5rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .connect-section {
+            margin-top: 3rem;
+        }
+
+        .connect-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .connect-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .connect-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .connect-btn:focus {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
+        }
+
+        .connect-linkedin {
+            background: #0077b5;
+            color: white;
+        }
+
+        .connect-linkedin:hover {
+            background: #006399;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 119, 181, 0.3);
+        }
+
+        .connect-twitter {
+            background: #1da1f2;
+            color: white;
+        }
+
+        .connect-twitter:hover {
+            background: #1a8cd8;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(29, 161, 242, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @supports not (backdrop-filter: blur(10px)) {
+            .modal {
+                background: rgba(0, 0, 0, 0.95);
+            }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            margin: 5% auto;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 2rem;
+            top: 2rem;
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+
+        .close:focus {
+            outline: 2px solid var(--accent-green);
+            outline-offset: 3px;
+        }
+
+        .modal h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .formacao-list {
+            margin-bottom: 2rem;
+        }
+
+        .formacao-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid var(--accent-green);
+        }
+
+        .formacao-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .formacao-item .instituicao {
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .formacao-item .ano {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .curso-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            /* Navbar mobile */
+            nav {
+                padding: 0.8rem 5%;
+            }
+
+            .nav-logo {
+                font-size: 1.1rem;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 5rem 0 2rem;
+                gap: 0;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1.2rem 2rem;
+                font-size: 1.1rem;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-links a.active {
+                background: rgba(0, 255, 157, 0.1);
+                border-left: 4px solid var(--accent-green);
+            }
+
+            .nav-links a:hover {
+                background: rgba(255, 255, 255, 0.05);
+            }
+
+            /* Overlay */
+            body.nav-open::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.75);
+                z-index: 999;
+                backdrop-filter: blur(2px);
+            }
+
+            body.nav-open {
+                overflow: hidden;
+            }
+
+            /* Ajustes de layout mobile */
+            section {
+                padding: 6rem 5% 4rem;
+            }
+
+            #home h1 {
+                font-size: 2.5rem;
+            }
+
+            #home .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            /* Botões com touch targets adequados */
+            .btn {
+                min-height: 48px;
+                padding: 1rem 2rem;
+            }
+
+            .social-link {
+                min-width: 48px;
+                min-height: 48px;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .sobre-image {
+                margin: 0 auto;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .projects-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons,
+            .connect-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn,
+            .connect-btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .cursos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 2rem 1.5rem;
+                margin: 10% auto;
+            }
+        }
+
+        /* Tablets */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            nav {
+                padding: 1rem 4%;
+            }
+
+            nav .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-menu {
+                gap: 1.8rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile pequeno */
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.7rem 4%;
+            }
+
+            nav .logo {
+                font-size: 1rem;
+            }
+
+            .menu-toggle {
+                min-width: 40px;
+                min-height: 40px;
+            }
+
+            .menu-toggle span {
+                width: 22px;
+                height: 2.5px;
+            }
+
+            .nav-menu {
+                width: 85%;
+                max-width: 280px;
+                padding: 4.5rem 0 2rem;
+            }
+
+            .nav-menu a {
+                padding: 1rem 1.5rem;
+                font-size: 1rem;
+                min-height: 52px;
+            }
+
+            .nav-menu a.active {
+                padding-left: calc(1.5rem - 4px);
+            }
+
+            .nav-menu a:hover {
+                padding-left: 2rem;
+            }
+        }
+
+        /* Orientação landscape em mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            section {
+                min-height: auto;
+                padding: 4rem 5%;
+            }
+
+            .nav-menu {
+                padding: 5rem 2rem 2rem;
+            }
+        }
+
+        /* Suporte para prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .skill-card:hover,
+            .project-card:hover,
+            .testimonial-card:hover,
+            .social-link:hover,
+            .btn:hover {
+                transform: none;
+            }
+        }
+
+        /* Classe para dispositivos de baixa performance */
+        .reduced-animations *,
+        .reduced-animations *::before,
+        .reduced-animations *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+        .reduced-animations .skill-card:hover,
+        .reduced-animations .project-card:hover,
+        .reduced-animations .testimonial-card:hover {
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Efeito de estrelas -->
+    <!-- Efeito de estrelas -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Navegação -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">Gilberto Nascimento</div>
+            <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home -->
+    <section id="home">
+        <div class="container">
+            <div class="profile-image">
+                <img src="images/profile-photo.png" alt="Gilberto Nascimento">
+            </div>
+            <h1>Gilberto Nascimento</h1>
+            <p class="subtitle">Especialista em Engenharia de Processos e Qualidade | Black Belt Lean Six Sigma</p>
+            <p class="tagline">Dedicado a transformar método em prática e risco em prevenção, com mais de 15 anos de experiência na indústria automotiva.</p>
+            <div class="cta-buttons">
+                <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+                <a href="#contato" class="btn btn-secondary">Entre em Contato</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre">
+        <div class="container">
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <h2>Sobre Mim</h2>
+                    <p>Sou Engenheiro de Produção Mecânica, Black Belt e Pós-Graduado em Lean Six Sigma, com mais de 15 anos de sólida experiência na indústria automotiva. Minha atuação é orientada por resultados, com forte capacidade analítica, visão estratégica e excelência na gestão de processos complexos.</p>
+                    
+                    <p>Ao longo da minha carreira, tenho transformado desafios operacionais em soluções estruturadas, eficientes e sustentáveis. Combino rigor metodológico com pensamento estratégico para impulsionar a excelência operacional, mitigar riscos e promover melhoria contínua com impacto mensurável nos resultados do negócio.</p>
+                    
+                    <p>Minha liderança é fundamentada na integração entre competência técnica e inteligência relacional. Conduzo equipes com foco em performance, alinhamento estratégico e engajamento, garantindo não apenas a identificação de oportunidades de melhoria, mas a implementação efetiva de mudanças consistentes e duradouras.</p>
+                    
+                    <p>Atuo como agente de transformação, conectando estratégia, processos e pessoas para gerar valor sustentável e vantagem competitiva.</p>
+                    
+                    <button class="btn btn-primary formacao-btn" onclick="openModal('formacaoModal')">Ver Formação Acadêmica</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades">
+        <div class="container">
+            <div class="section-header">
+                <h2>Competências Técnicas</h2>
+                <p>Metodologias e competências especializadas em qualidade e processos na indústria automotiva</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">PFMEA</div>
+                        <span class="skill-badge badge-specialist">Specialist</span>
+                    </div>
+                    <p class="skill-subtitle">Qualidade e Processos Automotivos</p>
+                    <p class="skill-description">Process Failure Mode and Effects Analysis - Metodologia avançada para análise de riscos em processos de manufatura, coordenação de equipes multifuncionais e gestão de risco.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">15 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('pfmeaModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">APQP</div>
+                        <span class="skill-badge badge-specialist">Specialist</span>
+                    </div>
+                    <p class="skill-subtitle">Qualidade e Processos Automotivos</p>
+                    <p class="skill-description">Advanced Product Quality Planning - Gestão completa do ciclo de desenvolvimento de produtos automotivos, desde a concepção até a produção em série.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">15 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('apqpModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">Plano de Controle</div>
+                        <span class="skill-badge badge-expert">Expert</span>
+                    </div>
+                    <p class="skill-subtitle">Qualidade e Processos Automotivos</p>
+                    <p class="skill-description">Desenvolvimento e implementação de planos de controle robustos para processos de manufatura automotiva, garantindo qualidade e conformidade.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">15 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('planoControleModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">Mapeamento de Processos</div>
+                        <span class="skill-badge badge-expert">Expert</span>
+                    </div>
+                    <p class="skill-subtitle">Análise e Melhoria de Processos</p>
+                    <p class="skill-description">Value Stream Mapping (VSM) e análise de fluxo de valor para identificação de desperdícios e oportunidades de otimização em processos produtivos.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">12 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('vsmModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">Controles Visuais</div>
+                        <span class="skill-badge badge-expert">Expert</span>
+                    </div>
+                    <p class="skill-subtitle">Análise e Melhoria de Processos</p>
+                    <p class="skill-description">Implementação de sistemas de gestão à vista, CEP (Controle Estatístico de Processo) e dashboards para monitoramento em tempo real de indicadores de qualidade.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">12 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('cepModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">Gestão de Projetos</div>
+                        <span class="skill-badge badge-advanced">Advanced</span>
+                    </div>
+                    <p class="skill-subtitle">Gestão e Liderança</p>
+                    <p class="skill-description">Gestão de projetos de melhoria contínua utilizando metodologias ágeis, DMAIC e ferramentas como Notion e Bizage para coordenação de equipes multifuncionais.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">10 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('gestaoProjetosModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">Comunicação Estratégica</div>
+                        <span class="skill-badge badge-advanced">Advanced</span>
+                    </div>
+                    <p class="skill-subtitle">Comunicação Estratégica</p>
+                    <p class="skill-description">Comunicação técnica eficaz com diferentes níveis hierárquicos e stakeholders da organização, apresentações executivas e gestão de relacionamento com clientes.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">15 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('comunicacaoModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">FAST</div>
+                        <span class="skill-badge badge-advanced">Advanced</span>
+                    </div>
+                    <p class="skill-subtitle">Qualidade e Processos Automotivos</p>
+                    <p class="skill-description">Function Analysis System Technique - Análise funcional sistemática para otimização de processos e produtos na indústria automotiva.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">8 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('fastModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">OMP</div>
+                        <span class="skill-badge badge-advanced">Advanced</span>
+                    </div>
+                    <p class="skill-subtitle">Qualidade e Processos Automotivos</p>
+                    <p class="skill-description">Operational Management Process - Gestão operacional de processos produtivos automotivos com foco em eficiência e qualidade.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">8 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('ompModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">SMP</div>
+                        <span class="skill-badge badge-advanced">Advanced</span>
+                    </div>
+                    <p class="skill-subtitle">Qualidade e Processos Automotivos</p>
+                    <p class="skill-description">Statistical Management Process - Gestão estatística de processos para controle de qualidade, utilizando ferramentas como MINITAB e DOE.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">10 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('smpModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">Melhoria Contínua</div>
+                        <span class="skill-badge badge-expert">Expert</span>
+                    </div>
+                    <p class="skill-subtitle">Análise e Melhoria de Processos</p>
+                    <p class="skill-description">Implementação de cultura e práticas de melhoria contínua baseadas em metodologias Lean e Six Sigma, KAIZEN, PDCA e 8D.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">15 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('melhoriaModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-header">
+                        <div class="skill-title">Análise de Riscos</div>
+                        <span class="skill-badge badge-expert">Expert</span>
+                    </div>
+                    <p class="skill-subtitle">Qualidade e Processos Automotivos</p>
+                    <p class="skill-description">Identificação, avaliação e mitigação de riscos em processos industriais e projetos, garantindo conformidade com requisitos de regulamentação e clientes.</p>
+                    <div class="skill-footer">
+                        <span class="experience-years">15 anos de experiência</span>
+                        <a href="#" class="skill-link" onclick="openModal('riscosModal'); return false;">Ver detalhes →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Números que Falam por Si</h2>
+                <p>Alguns números que representam minha trajetória em engenharia de processos e qualidade automotiva</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">PFMEAs Desenvolvidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Anos de Experiência</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Projetos APQP</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Qualidade e Precisão</div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>Projetos em Destaque</h2>
+                <p>Alguns dos projetos que desenvolvi, demonstrando minhas habilidades e experiência</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3 class="project-title">Sistema de Otimização PFMEA</h3>
+                    <p class="project-description">Desenvolvimento de metodologia para otimização de análises PFMEA em processos automotivos, reduzindo tempo de desenvolvimento e aumentando a efetividade na identificação de riscos.</p>
+                    <div class="project-tags">
+                        <span class="tag">PFMEA</span>
+                        <span class="tag">Análise de Riscos</span>
+                        <span class="tag">Controles Preventivos</span>
+                    </div>
+                    <a href="#" class="project-link" onclick="openModal('projeto1Modal'); return false;">Saber mais →</a>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">Plataforma de Gestão APQP</h3>
+                    <p class="project-description">Sistema integrado para gerenciamento completo de projetos APQP na indústria automotiva, incluindo controle de qualidade, cronogramas e documentação.</p>
+                    <div class="project-tags">
+                        <span class="tag">APQP</span>
+                        <span class="tag">Gestão de Projetos</span>
+                        <span class="tag">Controle de Qualidade</span>
+                    </div>
+                    <a href="#" class="project-link" onclick="openModal('projeto2Modal'); return false;">Saber mais →</a>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">Dashboard de Controle de Qualidade</h3>
+                    <p class="project-description">Dashboard interativo para monitoramento de indicadores de qualidade em tempo real, utilizando CEP, SPC e KPIs de performance operacional.</p>
+                    <div class="project-tags">
+                        <span class="tag">SPC</span>
+                        <span class="tag">Controle Estatístico</span>
+                        <span class="tag">Indicadores KPI</span>
+                    </div>
+                    <a href="#" class="project-link" onclick="openModal('projeto3Modal'); return false;">Saber mais →</a>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">PFMEA Digital assistido por Inteligência Artificial</h3>
+                    <p class="project-description">Solução inovadora que otimiza o processo de elaboração e retro-alimentação de PFMEA, tornando a tomada de decisão mais assertiva e, consequentemente, mais rápida.</p>
+                    <div class="project-tags">
+                        <span class="tag">IA</span>
+                        <span class="tag">PFMEA</span>
+                        <span class="tag">Automação</span>
+                        <span class="tag">Análise de Riscos</span>
+                    </div>
+                    <a href="#" class="project-link" onclick="openModal('pfmeaDigitalModal'); return false;">Saber mais →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiência -->
+    <section id="experiencia">
+        <div class="container">
+            <div class="section-header">
+                <h2>Experiência Profissional</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-title">Analista de Métodos e Processo</h3>
+                            <p class="timeline-company">Chris Cintos de Segurança Ltda</p>
+                        </div>
+                        <span class="timeline-period">06/2019 - Atual</span>
+                    </div>
+                    <p class="timeline-description">Desenvolvimento de novos processos, cronoanálise de operações e gestão de risco do processo. Liderança de projetos de melhoria contínua e coordenação de análises PFMEA com equipes multifuncionais. Gerenciamento de estudos de capacidade produtiva, definição de necessidade de novas linhas, contratação de mão de obra e aquisição de recursos. Responsável por gerar procedimentos e instruções que atendam requisitos de regulamentação e de clientes.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-title">Analista de Atendimento ao Cliente - Qualidade</h3>
+                            <p class="timeline-company">Chris Cintos de Segurança Ltda</p>
+                        </div>
+                        <span class="timeline-period">04/2018 - 06/2019</span>
+                    </div>
+                    <p class="timeline-description">Coordenação de equipe de inspetores e assistentes técnicos (residentes) e assistência técnica direta aos clientes. Análise e resolução de problemas, elaboração de ações de contenção e implementação de ações corretivas nas unidades fabris. Reporte contínuo do status de planos de ação aos clientes, análise de quebras de qualidade e peças retornadas de garantia. Monitoramento de indicadores de desempenho e participação em reuniões de análise crítica da alta direção.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-title">Analista de Qualidade de Fornecedores</h3>
+                            <p class="timeline-company">Paranoá Indústria de Borracha S/A</p>
+                        </div>
+                        <span class="timeline-period">03/2016 - 03/2017</span>
+                    </div>
+                    <p class="timeline-description">Homologações e auditorias de novos fornecedores, monitoramento de planos de ação e desempenho de fornecedores. Responsável por submissão de PPAP, VDA, EMPB, e validação de corridas pilotos.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-title">Analista de Qualidade do Produto</h3>
+                            <p class="timeline-company">Paranoá Indústria de Borracha S/A</p>
+                        </div>
+                        <span class="timeline-period">04/2014 - 03/2016</span>
+                    </div>
+                    <p class="timeline-description">Validação de planos de controle, instruções de trabalho, critérios de aceitação e alertas de qualidade. Gestão de calibração, liderança de equipe para resolução de problemas, implementação de CEP e MSA, e melhoria contínua.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-title">Analista de Atendimento ao Cliente - Qualidade</h3>
+                            <p class="timeline-company">Paranoá Indústria de Borracha S/A</p>
+                        </div>
+                        <span class="timeline-period">04/2012 - 03/2014</span>
+                    </div>
+                    <p class="timeline-description">Coordenação de inspetores e assistentes técnicos, monitoramento de ações corretivas e reporte sobre planos de ação. Análise e resolução de quebras de qualidade, peças de garantia e monitoramento de indicadores de desempenho de clientes.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-title">Analista de Gestão da Qualidade</h3>
+                            <p class="timeline-company">Fundição Balancins - Fundidos e Usinados</p>
+                        </div>
+                        <span class="timeline-period">03/2010 - 03/2012</span>
+                    </div>
+                    <p class="timeline-description">Responsável por auditorias de processos e aprovação de PPAP em fornecedores, além do desenvolvimento de sistemas de gestão da qualidade.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <h3 class="timeline-title">Inspetor da Qualidade</h3>
+                            <p class="timeline-company">Fundição Balancins - Fundidos e Usinados</p>
+                        </div>
+                        <span class="timeline-period">06/2008 - 03/2010</span>
+                    </div>
+                    <p class="timeline-description">Responsável pela inspeção de peças, controle de processos e qualidade do produto. Elaboração de instruções de trabalho, planos de controle e atualização de FMEA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Depoimentos</h2>
+                <p>O que colegas e parceiros dizem sobre meu trabalho</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Gilberto demonstra excepcional capacidade técnica e visão estratégica. Sua experiência em APQP e gestão de processos trouxe resultados significativos para nossa organização, sempre com foco em qualidade e eficiência."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LR</div>
+                        <div class="author-info">
+                            <h4>Lucas Remédio</h4>
+                            <p>Gerente de Engenharia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Profissional extremamente dedicado e com profundo conhecimento em metodologias de qualidade. A liderança de Gilberto em projetos de melhoria contínua sempre superou nossas expectativas, entregando resultados mensuráveis."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LL</div>
+                        <div class="author-info">
+                            <h4>Leandro Leme</h4>
+                            <p>Engenheiro de Processos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"A capacidade de Gilberto em integrar conhecimento técnico com habilidades de comunicação é impressionante. Ele transforma conceitos complexos em soluções práticas e engaja equipes na implementação de mudanças."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">FA</div>
+                        <div class="author-info">
+                            <h4>Fernando Almeida</h4>
+                            <p>Coordenador de Processos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Vamos Otimizar Seus Processos?</h2>
+                <p>Interessado em implementar metodologias de qualidade e otimização de processos? Vamos conversar sobre como posso contribuir em seus projetos e melhorias.</p>
+                
+                <div class="availability">
+                    <div class="availability-dot"></div>
+                    <span>Disponível para novos projetos</span>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gilberto.tri@gmail.com&su=Contato pelo portfólio&body=Olá Gilerto, Quero saber mais sobre seu trabalho!" class="social-link" title="Email" aria-label="Enviar email para Gilberto">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/gilberto-nascimento-57b13332/" class="social-link" title="LinkedIn" target="_blank" rel="noopener noreferrer" aria-label="Visitar perfil no LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Email</h3>
+                        <p>gilberto.tri@gmail.com</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <h3>Telefone</h3>
+                        <p>+55 (11) 99881-0297</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3>Localização</h3>
+                        <p>São Paulo, Brasil</p>
+                    </div>
+                </div>
+
+                <div class="connect-section">
+                    <h3>Conecte-se Comigo</h3>
+                    <div class="connect-buttons">
+                        <a href="https://www.linkedin.com/in/gilberto-nascimento-57b13332/" class="connect-btn connect-linkedin" target="_blank" rel="noopener noreferrer" aria-label="Conectar no LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"></path>
+                            </svg>
+                            LinkedIn
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Gilberto Nascimento. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Modal Formação -->
+    <div id="formacaoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('formacaoModal')">&times;</span>
+            <h2>Formação Acadêmica</h2>
+            
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Pós-Graduação Lato Sensu em Lean Six Sigma</h3>
+                    <p class="instituicao">Universidade Municipal de São Caetano do Sul (USCS)</p>
+                    <p class="ano">2023</p>
+                </div>
+
+                <div class="formacao-item">
+                    <h3>Bacharelado em Engenharia de Produção Mecânica</h3>
+                    <p class="instituicao">Universidade Nove de Julho (UNINOVE)</p>
+                    <p class="ano">2013</p>
+                </div>
+
+                <div class="formacao-item">
+                    <h3>Bacharelado em Ciência da Computação</h3>
+                    <p class="instituicao">Universidade Ibirapuera (UNIB)</p>
+                    <p class="ano">2008</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">Cursos e Certificações</h3>
+            <div class="cursos-grid">
+                <div class="curso-item">Formação de Auditor ISO TS 16949</div>
+                <div class="curso-item">Controle Estatístico do Processo – CEP</div>
+                <div class="curso-item">Planejamento Avançado da Qualidade – APQP</div>
+                <div class="curso-item">Análise do Sistema de Medição - MSA 4ª Ed.</div>
+                <div class="curso-item">FMEA - 4ª Edição</div>
+                <div class="curso-item">FMEA VDA</div>
+                <div class="curso-item">FMEA Reverso</div>
+                <div class="curso-item">Método de Análise e Solução de Problemas – MASP</div>
+                <div class="curso-item">PPAP - 4ª Edição</div>
+                <div class="curso-item">CQI-8 - Process Audits (LPA)</div>
+                <div class="curso-item">APQP 3ª Edição e Plano de Controle 1ª Edição</div>
+                <div class="curso-item">CQI 22 Custo da Não Qualidade</div>
+                <div class="curso-item">Requisitos Específicos FCA</div>
+                <div class="curso-item">Curso de Solda por Ultrassom</div>
+                <div class="curso-item">Excel Avançado</div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Idiomas</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                <strong>Inglês:</strong> Intermediário<br>
+                <strong>Espanhol:</strong> Básico
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal PFMEA -->
+    <div id="pfmeaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('pfmeaModal')">&times;</span>
+            <h2>PFMEA - Process Failure Mode and Effects Analysis</h2>
+            <p style="color: var(--accent-green); font-size: 1.1rem; margin-bottom: 2rem;">Specialist | 15 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Metodologia avançada para análise de riscos em processos de manufatura, com foco na identificação proativa de falhas potenciais e implementação de controles preventivos. Experiência em coordenação de equipes multifuncionais para análises PFMEA completas em processos automotivos complexos.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Aplicações Práticas</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Desenvolvimento de Novos Processos</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Análise de riscos desde a fase de concepção, identificando falhas potenciais antes da implementação.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Coordenação de Equipes Multifuncionais</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Liderança de sessões PFMEA com engenharia, qualidade, produção e manutenção para análises abrangentes.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Gestão de Risco do Processo</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Implementação de controles preventivos e detectivos, reduzindo NPR e garantindo conformidade com requisitos automotivos.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Resultados Alcançados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Mais de 300 PFMEAs desenvolvidos ao longo da carreira<br>
+                • Redução significativa de riscos em processos críticos<br>
+                • Conformidade com requisitos IATF 16949 e específicos de clientes<br>
+                • Implementação de controles que resultaram em 98% de conformidade de qualidade
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal APQP -->
+    <div id="apqpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('apqpModal')">&times;</span>
+            <h2>APQP - Advanced Product Quality Planning</h2>
+            <p style="color: var(--accent-green); font-size: 1.1rem; margin-bottom: 2rem;">Specialist | 15 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Gestão completa do ciclo de desenvolvimento de produtos automotivos, desde a concepção até a produção em série. Experiência em coordenar todas as fases do APQP, garantindo qualidade, prazos e conformidade com requisitos de clientes e regulamentações.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Fases do APQP Gerenciadas</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Fase 1 - Planejamento e Definição</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Definição de escopo, requisitos do cliente, metas de qualidade e confiabilidade.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Fase 2 - Projeto e Desenvolvimento do Produto</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">DFMEA, DVP&R, revisões de projeto e validação de protótipos.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Fase 3 - Projeto e Desenvolvimento do Processo</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">PFMEA, fluxograma de processo, plano de controle e instruções de trabalho.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Fase 4 - Validação do Produto e Processo</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Corrida piloto, estudos de capabilidade, PPAP e aprovação do cliente.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Fase 5 - Feedback e Ações Corretivas</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Monitoramento contínuo, lições aprendidas e melhoria contínua.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Resultados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Mais de 30 projetos APQP gerenciados com sucesso<br>
+                • Aprovação de PPAP em primeira submissão em 90% dos casos<br>
+                • Redução de tempo de desenvolvimento através de planejamento eficaz<br>
+                • Conformidade total com requisitos IATF 16949 e específicos de clientes
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Plano de Controle -->
+    <div id="planoControleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('planoControleModal')">&times;</span>
+            <h2>Plano de Controle</h2>
+            <p style="color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 2rem;">Expert | 15 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Desenvolvimento e implementação de planos de controle robustos para processos de manufatura automotiva, garantindo qualidade e conformidade. Experiência em validação de planos de controle, instruções de trabalho e critérios de aceitação.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Tipos de Planos de Controle</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Plano de Controle de Protótipo</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Controles durante a fase de desenvolvimento e validação de protótipos.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Plano de Controle de Pré-Lançamento</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Controles durante corrida piloto e validação do processo produtivo.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Plano de Controle de Produção</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Controles durante produção em série, incluindo CEP e inspeções periódicas.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Elementos Gerenciados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Características especiais e críticas do produto/processo<br>
+                • Métodos de controle (CEP, inspeção 100%, amostragem)<br>
+                • Frequência de inspeção e tamanho de amostra<br>
+                • Planos de reação para não conformidades<br>
+                • Integração com PFMEA e instruções de trabalho
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Detecção de baixa performance
+        (function() {
+            const isLowPerformance = 
+                (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) ||
+                (navigator.deviceMemory && navigator.deviceMemory < 4) ||
+                /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent);
+            
+            if (isLowPerformance) {
+                document.body.classList.add('reduced-animations');
+            }
+        })();
+
+        // Efeito de estrelas
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        createStars();
+
+        // Navegação
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const navItems = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('section');
+
+        // Toggle menu mobile
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.contains('active');
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+            document.body.classList.toggle('nav-open');
+            navToggle.setAttribute('aria-expanded', !isOpen);
+        });
+
+        // Fechar menu ao clicar em um link
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Fechar menu mobile
+                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
+                document.body.classList.remove('nav-open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                
+                // Obter o ID da seção
+                const targetId = item.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    // Calcular posição com offset do navbar
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = targetSection.offsetTop - navHeight;
+                    
+                    // Scroll suave
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Atualizar link ativo
+                    navItems.forEach(link => link.classList.remove('active'));
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Fechar menu ao clicar fora
+        document.addEventListener('click', (e) => {
+            if (document.body.classList.contains('nav-open')) {
+                if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+                    navLinks.classList.remove('active');
+                    navToggle.classList.remove('active');
+                    document.body.classList.remove('nav-open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        // Fechar menu com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
+                document.body.classList.remove('nav-open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Atualizar link ativo ao fazer scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const navHeight = document.querySelector('nav').offsetHeight;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navHeight - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Modal
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal clicando fora
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
+
+    <!-- Modal VSM -->
+    <div id="vsmModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('vsmModal')">&times;</span>
+            <h2>Mapeamento de Processos (VSM)</h2>
+            <p style="color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 2rem;">Expert | 12 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Value Stream Mapping e análise de fluxo de valor para identificação de desperdícios e oportunidades de otimização em processos produtivos. Experiência em mapeamento de estado atual, identificação de desperdícios e desenvolvimento de estado futuro.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Metodologia Aplicada</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Mapeamento do Estado Atual</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Documentação completa do fluxo de valor atual, incluindo tempos, estoques e fluxo de informações.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Identificação de Desperdícios</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Análise dos 8 desperdícios do Lean: superprodução, espera, transporte, processamento excessivo, estoque, movimentação, defeitos e talento subutilizado.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Desenvolvimento do Estado Futuro</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Criação de mapa futuro otimizado com redução de lead time e implementação de fluxo contínuo.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Plano de Implementação</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Desenvolvimento de plano de ação com responsáveis, prazos e métricas de sucesso.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Resultados Típicos</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Redução de lead time em 30-50%<br>
+                • Redução de estoques em processo<br>
+                • Melhoria de fluxo e eliminação de gargalos<br>
+                • Aumento de produtividade e eficiência operacional
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal CEP -->
+    <div id="cepModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cepModal')">&times;</span>
+            <h2>Controles Visuais e CEP</h2>
+            <p style="color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 2rem;">Expert | 12 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Implementação de sistemas de gestão à vista, CEP (Controle Estatístico de Processo) e dashboards para monitoramento em tempo real de indicadores de qualidade. Experiência em implementação de CEP, MSA e análise de capabilidade de processos.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Ferramentas e Técnicas</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Controle Estatístico de Processo (CEP)</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Implementação de cartas de controle (X-barra/R, X/MR, p, np, c, u) para monitoramento de processos.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Análise de Capabilidade</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Estudos de Cp, Cpk, Pp, Ppk para validação de processos e atendimento a requisitos de clientes.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>MSA - Análise do Sistema de Medição</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Estudos de R&R, bias, linearidade e estabilidade para validação de sistemas de medição.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Gestão à Vista</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Implementação de quadros visuais, dashboards e indicadores em tempo real para gestão operacional.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Ferramentas Utilizadas</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • MINITAB para análises estatísticas avançadas<br>
+                • Excel para dashboards e controles visuais<br>
+                • Software de CEP para monitoramento em tempo real<br>
+                • Power BI para visualização de dados
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Gestão de Projetos -->
+    <div id="gestaoProjetosModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('gestaoProjetosModal')">&times;</span>
+            <h2>Gestão de Projetos</h2>
+            <p style="color: var(--accent-purple); font-size: 1.1rem; margin-bottom: 2rem;">Advanced | 10 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Gestão de projetos de melhoria contínua utilizando metodologias ágeis, DMAIC e ferramentas modernas para coordenação de equipes multifuncionais. Experiência em liderança de projetos complexos com foco em resultados mensuráveis.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Metodologias Aplicadas</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>DMAIC (Six Sigma)</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Define, Measure, Analyze, Improve, Control - metodologia estruturada para projetos de melhoria.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Métodos Ágeis</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Aplicação de princípios ágeis para gestão de projetos com entregas incrementais e feedback contínuo.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>PDCA</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Plan-Do-Check-Act para ciclos de melhoria contínua e resolução de problemas.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Ferramentas Utilizadas</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Notion para gestão de projetos e documentação<br>
+                • Bizage para coordenação de equipes<br>
+                • MS Project para cronogramas e recursos<br>
+                • Ferramentas de colaboração online
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Comunicação Estratégica -->
+    <div id="comunicacaoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('comunicacaoModal')">&times;</span>
+            <h2>Comunicação Estratégica</h2>
+            <p style="color: var(--accent-purple); font-size: 1.1rem; margin-bottom: 2rem;">Advanced | 15 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Comunicação técnica eficaz com diferentes níveis hierárquicos e stakeholders da organização. Experiência em apresentações executivas, gestão de relacionamento com clientes e coordenação de equipes multifuncionais.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Áreas de Atuação</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Apresentações Executivas</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Comunicação de resultados, status de projetos e propostas de melhoria para alta direção.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Gestão de Relacionamento com Clientes</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Reporte contínuo de status, análise de problemas e coordenação de ações corretivas.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Coordenação de Equipes Multifuncionais</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Facilitação de reuniões, alinhamento de objetivos e gestão de conflitos.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Documentação Técnica</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Elaboração de procedimentos, instruções de trabalho e relatórios técnicos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal PFMEA Digital assistido por IA -->
+    <div id="pfmeaDigitalModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('pfmeaDigitalModal')">&times;</span>
+            <h2>PFMEA Digital assistido por Inteligência Artificial</h2>
+            <p style="color: var(--accent-green); font-size: 1.1rem; margin-bottom: 2rem;">Inovação em Análise de Riscos</p>
+            
+            <h3 style="margin-bottom: 1rem;">Objetivo do Projeto</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Otimizar o processo de elaboração e retro-alimentação de PFMEA (Process Failure Mode and Effects Analysis), tornando a tomada de decisão mais assertiva e, consequentemente, mais rápida. A solução utiliza inteligência artificial para auxiliar na identificação de modos de falha, causas potenciais e ações de controle, baseando-se em histórico de análises anteriores e banco de dados de conhecimento.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Desafios Tradicionais do PFMEA</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Tempo de Elaboração</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Análises PFMEA tradicionais demandam reuniões extensas com equipes multifuncionais, consumindo tempo valioso de desenvolvimento.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Consistência e Qualidade</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Variação na qualidade das análises dependendo da experiência da equipe e conhecimento histórico disponível.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Retro-alimentação Limitada</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Dificuldade em incorporar lições aprendidas de projetos anteriores e problemas de campo nas novas análises.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Atualização e Manutenção</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">PFMEAs frequentemente não são atualizados quando mudanças ocorrem no processo ou quando problemas são identificados.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Solução Proposta</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+                Sistema digital que utiliza inteligência artificial para:
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • <strong>Sugestão Inteligente:</strong> IA analisa o processo e sugere modos de falha potenciais, causas e efeitos baseados em histórico e similaridade com processos existentes<br>
+                • <strong>Banco de Conhecimento:</strong> Repositório centralizado de PFMEAs anteriores, problemas de campo e ações efetivas<br>
+                • <strong>Análise de Padrões:</strong> Identificação automática de riscos recorrentes e controles mais efetivos<br>
+                • <strong>Priorização Inteligente:</strong> Algoritmos que auxiliam na avaliação de severidade, ocorrência e detecção<br>
+                • <strong>Retro-alimentação Automática:</strong> Sistema conectado a dados de qualidade que atualiza PFMEAs quando problemas ocorrem<br>
+                • <strong>Rastreabilidade Completa:</strong> Histórico de mudanças, decisões e justificativas
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Benefícios Esperados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Redução de 50-60% no tempo de elaboração de PFMEAs<br>
+                • Maior consistência e qualidade nas análises<br>
+                • Aproveitamento de conhecimento histórico e lições aprendidas<br>
+                • Tomada de decisão mais rápida e assertiva<br>
+                • Atualização contínua baseada em dados reais de qualidade<br>
+                • Redução de riscos não identificados em novos processos<br>
+                • Melhor rastreabilidade e conformidade com requisitos IATF 16949
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Tecnologias Envolvidas</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Machine Learning para análise de padrões e sugestões<br>
+                • Processamento de Linguagem Natural (NLP) para análise de textos<br>
+                • Banco de dados estruturado para histórico de PFMEAs<br>
+                • Integração com sistemas de qualidade e produção<br>
+                • Interface web intuitiva para colaboração de equipes
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Impacto no Negócio</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                Este projeto representa uma evolução significativa na forma como análises de risco são conduzidas na indústria automotiva. Ao combinar a experiência humana com a capacidade analítica da inteligência artificial, conseguimos não apenas acelerar o processo, mas também melhorar sua qualidade e efetividade, resultando em produtos mais seguros e processos mais robustos.
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal FAST -->
+    <div id="fastModal" class="modal">
+        <div class="modal-content"></div>
+            <span class="close" onclick="closeModal('fastModal')">&times;</span>
+            <h2>FAST - Function Analysis System Technique</h2>
+            <p style="color: var(--accent-purple); font-size: 1.1rem; margin-bottom: 2rem;">Advanced | 8 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Análise funcional sistemática para otimização de processos e produtos na indústria automotiva. Metodologia que permite identificar funções essenciais e oportunidades de melhoria através de análise estruturada.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Aplicações</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Análise de Valor</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Identificação de funções que agregam valor e eliminação de desperdícios.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Otimização de Processos</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Análise funcional de processos para identificar oportunidades de simplificação e melhoria.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Desenvolvimento de Produtos</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Aplicação em fase de projeto para garantir que todas as funções necessárias sejam atendidas de forma otimizada.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal OMP -->
+    <div id="ompModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ompModal')">&times;</span>
+            <h2>OMP - Operational Management Process</h2>
+            <p style="color: var(--accent-purple); font-size: 1.1rem; margin-bottom: 2rem;">Advanced | 8 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Gestão operacional de processos produtivos automotivos com foco em eficiência e qualidade. Sistema estruturado para gerenciamento diário de operações, garantindo estabilidade e melhoria contínua.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Elementos do OMP</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Gestão Diária</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Reuniões de tier, análise de indicadores e resolução rápida de problemas.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Indicadores de Performance</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Monitoramento de KPIs operacionais: OEE, qualidade, produtividade, segurança.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Resolução de Problemas</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Aplicação de metodologias estruturadas (8D, PDCA) para problemas operacionais.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal SMP -->
+    <div id="smpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('smpModal')">&times;</span>
+            <h2>SMP - Statistical Management Process</h2>
+            <p style="color: var(--accent-purple); font-size: 1.1rem; margin-bottom: 2rem;">Advanced | 10 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Gestão estatística de processos para controle de qualidade, utilizando ferramentas avançadas como MINITAB e DOE (Design of Experiments). Experiência em análises estatísticas complexas para otimização de processos e produtos.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Ferramentas Estatísticas</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>MINITAB</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Software estatístico para análises avançadas, testes de hipóteses e estudos de capabilidade.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>DOE - Design of Experiments</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Planejamento de experimentos para otimização de processos e identificação de fatores críticos.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Análise de Regressão</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Modelagem estatística para identificação de relações entre variáveis e previsão de resultados.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Testes de Hipóteses</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Testes t, ANOVA, qui-quadrado para validação estatística de melhorias.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Aplicações</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Otimização de parâmetros de processo<br>
+                • Redução de variabilidade<br>
+                • Validação de melhorias com significância estatística<br>
+                • Estudos de correlação e causa-efeito
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Melhoria Contínua -->
+    <div id="melhoriaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('melhoriaModal')">&times;</span>
+            <h2>Melhoria Contínua</h2>
+            <p style="color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 2rem;">Expert | 15 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Implementação de cultura e práticas de melhoria contínua baseadas em metodologias Lean e Six Sigma. Experiência em liderança de projetos de melhoria, aplicação de ferramentas de qualidade e desenvolvimento de cultura de excelência operacional.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Metodologias e Ferramentas</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Lean Manufacturing</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">TPS, VSM, 5S, SMED, TPM, Kanban, Poka-Yoke para eliminação de desperdícios.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Six Sigma</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">DMAIC, ferramentas estatísticas, análise de capabilidade para redução de variabilidade.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>KAIZEN</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Eventos de melhoria rápida com equipes multifuncionais para resultados imediatos.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>PDCA</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Ciclo de melhoria contínua para resolução de problemas e padronização.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>8D</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Metodologia estruturada para resolução de problemas complexos e ações corretivas.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Resultados Alcançados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Liderança de dezenas de projetos de melhoria contínua<br>
+                • Redução de custos operacionais<br>
+                • Melhoria de qualidade e produtividade<br>
+                • Desenvolvimento de cultura de melhoria contínua nas organizações
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Análise de Riscos -->
+    <div id="riscosModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('riscosModal')">&times;</span>
+            <h2>Análise de Riscos</h2>
+            <p style="color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 2rem;">Expert | 15 anos de experiência</p>
+            
+            <h3 style="margin-bottom: 1rem;">Sobre a Competência</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Identificação, avaliação e mitigação de riscos em processos industriais e projetos, garantindo conformidade com requisitos de regulamentação e clientes. Experiência em gestão de risco do processo e desenvolvimento de controles preventivos e detectivos.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Metodologias de Análise de Riscos</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>PFMEA - Process FMEA</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Análise de modos e efeitos de falha em processos de manufatura.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>DFMEA - Design FMEA</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Análise de riscos em fase de projeto de produto.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Análise de Árvore de Falhas (FTA)</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Análise dedutiva de falhas para identificação de causas raiz.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Matriz de Risco</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Avaliação de severidade, ocorrência e detecção para priorização de ações.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Controles Implementados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Controles preventivos para evitar ocorrência de falhas<br>
+                • Controles detectivos para identificação rápida de problemas<br>
+                • Planos de reação para não conformidades<br>
+                • Monitoramento contínuo de riscos e efetividade de controles
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Projeto 1 - Sistema de Otimização PFMEA -->
+    <div id="projeto1Modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('projeto1Modal')">&times;</span>
+            <h2>Sistema de Otimização PFMEA</h2>
+            <p style="color: var(--accent-green); font-size: 1.1rem; margin-bottom: 2rem;">Projeto de Melhoria de Processos</p>
+            
+            <h3 style="margin-bottom: 1rem;">Contexto do Projeto</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Desenvolvimento de metodologia otimizada para análises PFMEA em processos automotivos complexos, com foco em redução de tempo de desenvolvimento e aumento da efetividade na identificação de riscos. O projeto foi implementado na Chris Cintos de Segurança, maior fabricante de cintos de segurança da América Latina.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Desafios Enfrentados</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Complexidade dos Processos</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Processos de fabricação de cintos de segurança envolvem múltiplas etapas críticas com requisitos rigorosos de segurança e regulamentação.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Tempo de Desenvolvimento</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Análises PFMEA tradicionais demandavam tempo excessivo, impactando prazos de projetos APQP.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Coordenação de Equipes</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Necessidade de envolver múltiplas áreas (engenharia, qualidade, produção, manutenção) de forma eficiente.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Solução Implementada</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
+                Desenvolvimento de metodologia estruturada incluindo:
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Templates padronizados com características especiais pré-identificadas<br>
+                • Biblioteca de modos de falha comuns e controles efetivos<br>
+                • Processo de facilitação otimizado para sessões PFMEA<br>
+                • Sistema de priorização de riscos baseado em NPR e criticidade<br>
+                • Integração com planos de controle e instruções de trabalho
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Resultados Alcançados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Redução de 40% no tempo de desenvolvimento de PFMEAs<br>
+                • Aumento de 30% na identificação de riscos potenciais<br>
+                • Melhoria na qualidade e consistência das análises<br>
+                • Maior engajamento das equipes multifuncionais<br>
+                • Conformidade total com requisitos IATF 16949 e específicos de clientes
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Tecnologias e Ferramentas</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                PFMEA 4ª Edição, FMEA VDA, Excel, Notion para gestão de conhecimento, metodologia de facilitação estruturada
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Projeto 2 - Plataforma de Gestão APQP -->
+    <div id="projeto2Modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('projeto2Modal')">&times;</span>
+            <h2>Plataforma de Gestão APQP</h2>
+            <p style="color: var(--accent-green); font-size: 1.1rem; margin-bottom: 2rem;">Sistema Integrado de Gestão de Projetos</p>
+            
+            <h3 style="margin-bottom: 1rem;">Contexto do Projeto</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Desenvolvimento de sistema integrado para gerenciamento completo de projetos APQP na indústria automotiva, abrangendo todas as fases desde planejamento até produção em série. O sistema foi implementado para gerenciar múltiplos projetos simultâneos com diferentes clientes e requisitos.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Objetivos do Projeto</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Centralização de Informações</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Criar repositório único para toda documentação APQP, facilitando acesso e rastreabilidade.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Controle de Cronogramas</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Monitoramento de prazos, marcos e entregas de todas as fases do APQP.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Gestão de Qualidade</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Controle de requisitos, aprovações e conformidade com padrões automotivos.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Funcionalidades Implementadas</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Dashboard de status de projetos em tempo real<br>
+                • Gestão de documentos APQP (PFMEA, Plano de Controle, PPAP, etc.)<br>
+                • Controle de cronogramas e alertas de prazos<br>
+                • Gestão de ações e responsáveis<br>
+                • Rastreabilidade de requisitos de clientes<br>
+                • Geração automática de relatórios de status<br>
+                • Integração com sistemas de qualidade existentes
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Resultados Alcançados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Gestão simultânea de mais de 30 projetos APQP<br>
+                • Redução de 50% no tempo de busca de informações<br>
+                • Melhoria de 35% no cumprimento de prazos<br>
+                • Taxa de aprovação PPAP em primeira submissão de 90%<br>
+                • Maior visibilidade e controle para gestão executiva
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Tecnologias Utilizadas</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                Notion, Bizage, Excel, MS Project, metodologia APQP 3ª Edição, integração com sistemas de gestão da qualidade
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Projeto 3 - Dashboard de Controle de Qualidade -->
+    <div id="projeto3Modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('projeto3Modal')">&times;</span>
+            <h2>Dashboard de Controle de Qualidade</h2>
+            <p style="color: var(--accent-green); font-size: 1.1rem; margin-bottom: 2rem;">Sistema de Monitoramento em Tempo Real</p>
+            
+            <h3 style="margin-bottom: 1rem;">Contexto do Projeto</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 2rem;">
+                Desenvolvimento de dashboard interativo para monitoramento de indicadores de qualidade em tempo real, utilizando CEP, SPC e KPIs de performance operacional. O sistema foi implementado para fornecer visibilidade imediata de desvios e permitir ações corretivas rápidas.
+            </p>
+
+            <h3 style="margin-bottom: 1rem;">Desafios do Projeto</h3>
+            <div class="formacao-list">
+                <div class="formacao-item">
+                    <h3>Múltiplas Fontes de Dados</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Integração de dados de inspeção, CEP, auditorias e reclamações de clientes.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Visualização Efetiva</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Criar visualizações intuitivas que permitam identificação rápida de problemas.</p>
+                </div>
+                <div class="formacao-item">
+                    <h3>Atualização em Tempo Real</h3>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">Garantir que informações sejam atualizadas continuamente para tomada de decisão ágil.</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Indicadores Monitorados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • PPM (Partes Por Milhão) - defeitos internos e externos<br>
+                • Índices de capabilidade (Cp, Cpk) por processo<br>
+                • Cartas de controle CEP em tempo real<br>
+                • Taxa de rejeição por operação<br>
+                • Reclamações de clientes e status de ações 8D<br>
+                • OEE (Overall Equipment Effectiveness)<br>
+                • Custos da não qualidade<br>
+                • Performance de fornecedores
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Funcionalidades</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Visualização em tempo real de indicadores críticos<br>
+                • Alertas automáticos para desvios e tendências<br>
+                • Drill-down para análise detalhada<br>
+                • Comparação de períodos e metas<br>
+                • Exportação de relatórios personalizados<br>
+                • Acesso por níveis hierárquicos (operacional, tático, estratégico)
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Resultados Alcançados</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                • Redução de 60% no tempo de identificação de problemas<br>
+                • Melhoria de 25% nos índices de qualidade<br>
+                • Redução de 40% no tempo de resposta a reclamações<br>
+                • Maior engajamento das equipes com indicadores visíveis<br>
+                • Conformidade de 98% alcançada e mantida
+            </p>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Tecnologias Utilizadas</h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                Excel, Power BI, MINITAB, software de CEP, integração com sistemas MES e ERP
+            </p>
+        </div>
+    </div>
+
