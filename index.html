@@ -632,6 +632,19 @@
         .timeline-period {
             color: var(--text-secondary);
             font-size: 0.9rem;
+            white-space: nowrap;
+            padding: 0.4rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-period:hover {
+            background: rgba(0, 255, 157, 0.1);
+            border-color: rgba(0, 255, 157, 0.3);
+            color: var(--accent-green);
         }
 
         .timeline-description {
@@ -1157,6 +1170,18 @@
 
             .timeline-item::before {
                 left: -2.5rem;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .timeline-period {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.8rem;
+                align-self: flex-start;
             }
 
             .section-header h2 {
@@ -1703,7 +1728,7 @@
                         <div class="author-avatar">LR</div>
                         <div class="author-info">
                             <h4>Lucas Remédio</h4>
-                            <p>Gerente de Engenharia</p>
+                            <p>Gerente de Engenharia de Manufatura</p>
                         </div>
                     </div>
                 </div>
@@ -1746,7 +1771,7 @@
                 </div>
 
                 <div class="social-links">
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gilberto.tri@gmail.com&su=Contato pelo portfólio&body=Olá Gilerto, Quero saber mais sobre seu trabalho!" class="social-link" title="Email" aria-label="Enviar email para Gilberto">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=gilberto.tri@gmail.com&su=Contato pelo portfólio&body=Olá Gilberto, Quero saber mais sobre seu trabalho!" class="social-link" title="Email" aria-label="Enviar email para Gilberto">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                             <polyline points="22,6 12,13 2,6"></polyline>
